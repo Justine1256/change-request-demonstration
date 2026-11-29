@@ -1,0 +1,139 @@
+<form [formGroup]="requestForm" (ngSubmit)="submitRequest()" class="w-full">
+  <p-card
+    header="Yêu cầu thay đổi"
+    subheader="Mô tả thay đổi cần thực hiện. Nhóm dự án sẽ xem xét thông tin trước khi bắt đầu phát triển."
+  >
+    <div class="form-grid">
+      <p class="font-semibold">Thông tin người yêu cầu</p>
+      <hr />
+      <div class="grid gap-4 grid-cols-2 mb-4">
+        <div class="field-group">
+          <label for="requester">Họ và tên <b>*</b></label>
+          <input
+            id="requester"
+            pInputText
+            formControlName="requester"
+            placeholder="Nhập họ và tên"
+            class="w-full"
+          />
+          @if (requestForm.controls.requester.touched && requestForm.controls.requester.invalid) {
+            <small class="field-error">Vui lòng nhập họ và tên.</small>
+          }
+        </div>
+        <div class="field-group">
+          <label for="requesterEmail">Địa chỉ email <b>*</b></label>
+          <input
+            id="requesterEmail"
+            pInputText
+            formControlName="requesterEmail"
+            placeholder="ten@congty.com"
+            class="w-full"
+          />
+          @if (
+            requestForm.controls.requesterEmail.touched &&
+            requestForm.controls.requesterEmail.invalid
+          ) {
+            <small class="field-error">Vui lòng nhập địa chỉ email hợp lệ.</small>
+          }
+        </div>
+      </div>
+      <div class="grid gap-4 grid-cols-2 mb-4">
+        <div class="field-group">
+          <label for="project">Dự án <b>*</b></label>
+          <input
+            id="project"
+            pInputText
+            formControlName="project"
+            placeholder="Nhập tên dự án"
+            class="w-full"
+          />
+        </div>
+        <div class="field-group">
+          <label for="category">Loại yêu cầu <b>*</b></label>
+          <p-select
+            inputId="category"
+            [pt]="{ dropdown: { 'aria-label': 'Mở danh sách lựa chọn' } }"
+            formControlName="category"
+            [options]="categoryOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <p class="font-semibold">Chi tiết yêu cầu</p>
+      <hr />
+      <div class="grid gap-4 grid-cols-2 mb-4">
+        <div class="field-group field-span-2">
+          <label for="title">Tiêu đề yêu cầu <b>*</b></label>
+          <input
+            id="title"
+            pInputText
+            formControlName="title"
+            placeholder="Nhập tiêu đề ngắn gọn, rõ ràng"
+            class="w-full"
+          />
+          @if (requestForm.controls.title.touched && requestForm.controls.title.invalid) {
+            <small class="field-error">Tiêu đề phải có ít nhất 8 ký tự.</small>
+          }
+        </div>
+        <div class="field-group">
+          <label for="priority">Mức độ ưu tiên <b>*</b></label>
+          <p-select
+            inputId="priority"
+            [pt]="{ dropdown: { 'aria-label': 'Mở danh sách lựa chọn' } }"
+            formControlName="priority"
+            [options]="priorityOptions"
+            optionLabel="label"
+            optionValue="value"
+            class="w-full"
+          />
+        </div>
+      </div>
+      <div class="field-group field-span-2 mb-4">
+        <label for="description">Mô tả <b>*</b></label>
+        <textarea
+          id="description"
+          pTextarea
+          formControlName="description"
+          rows="4"
+          class="w-full"
+          placeholder="Mô tả thay đổi cần thực hiện và lý do."
+        ></textarea>
+        @if (requestForm.controls.description.touched && requestForm.controls.description.invalid) {
+          <small class="field-error">Vui lòng nhập ít nhất 20 ký tự.</small>
+        }
+      </div>
+      <div class="field-group field-span-2">
+        <label for="acceptanceCriteria">Tiêu chí nghiệm thu <b>*</b></label>
+        <textarea
+          id="acceptanceCriteria"
+          pTextarea
+          formControlName="acceptanceCriteria"
+          rows="3"
+          class="w-full"
+          placeholder="Kết quả cần đạt để xác nhận yêu cầu đã hoàn tất"
+        ></textarea>
+        @if (
+          requestForm.controls.acceptanceCriteria.touched &&
+          requestForm.controls.acceptanceCriteria.invalid
+        ) {
+          <small class="field-error">Vui lòng mô tả kết quả mong đợi.</small>
+        }
+        <small class="text-xs text-(--p-text-muted-color)">
+          Nhóm dự án và QA sẽ sử dụng các tiêu chí này trong quá trình rà soát.</small
+        >
+      </div>
+    </div>
+
+    <ng-template #footer>
+      <hr />
+      <button type="submit" pButton icon="pi pi-arrow-right" iconPos="right" class="mt-2">
+        Gửi yêu cầu
+      </button>
+    </ng-template>
+  </p-card>
+</form>

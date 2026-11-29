@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+:root {
+  font-size: 14px;
+  --p-form-field-font-size: 1rem !important;
+}
+
+b {
+  color: var(--color-red-500);
+}
+
+p-card .p-card-title {
+  color: var(--p-primary-color);
+  font-weight: bold;
+}

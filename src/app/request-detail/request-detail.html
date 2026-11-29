@@ -1,0 +1,37 @@
+<p-card header="Chi tiết yêu cầu">
+  <div class="request-summary">
+    <div class="request-summary-item">
+      <small>Dự án</small>
+      <strong>{{ submission.request.project }}</strong>
+    </div>
+    <div class="request-summary-item">
+      <small>Loại yêu cầu</small>
+      <p-tag [value]="submission.request.category" severity="info" />
+    </div>
+    <div class="request-summary-item">
+      <small>Mức độ ưu tiên</small>
+      <p-tag [value]="submission.request.priority" severity="warn" />
+    </div>
+    <div class="request-summary-item">
+      <small>Trạng thái</small>
+      <p-tag
+        [value]="getStatusLabel(submission.status)"
+        [severity]="
+          submission.status === 'Pending Request'
+            ? 'secondary'
+            : submission.status === 'Developing'
+              ? 'warn'
+              : submission.status === 'Reviewing'
+                ? 'info'
+                : submission.status === 'Completed'
+                  ? 'success'
+                  : 'secondary'
+        "
+      />
+    </div>
+    <div class="request-summary-criteria">
+      <small>Tiêu chí nghiệm thu</small>
+      <p>{{ submission.request.acceptanceCriteria }}</p>
+    </div>
+  </div>
+</p-card>

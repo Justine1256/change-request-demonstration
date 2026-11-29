@@ -1,0 +1,77 @@
+<div class="flex flex-col gap-4 w-full">
+  @for (submission of submissions; track submission.key) {
+    <app-request-detail [submission]="submission"></app-request-detail>
+  }
+
+  <p-card header="Lịch sử yêu cầu">
+    @for (submission of submissions; track submission.key) {
+      @let request = submission.request;
+      @for (reply of getNewestFirstRequestHistory(submission.requestHistory); track reply.key) {
+        @if (reply.reviewStep || reply.acceptanceStep) {
+          <div
+            class="message message-reply"
+            [class.customer-reply]="reply.senderRole === 'Customer'"
+          >
+            <p-avatar
+              [label]="getInitials(reply.sender)"
+              shape="circle"
+              styleClass="message-avatar"
+            />
+            <div class="message-content">
+              <div class="message-header">
+                <div class="message-author">
+                  <strong>{{ reply.sender }}</strong>
+                  <span class="message-email">{{ reply.email }}</span>
+                </div>
+                <div class="grid items-end gap-1">
+                  <p-tag
+                    [value]="getRoleLabel(reply.senderRole)"
+                    [severity]="reply.senderRole === 'Business Analyst' ? 'info' : 'warn'"
+                  />
+                  <small class="message-timestamp">
+                    {{ reply.createdDate | date: 'd MMM, HH:mm' }}
+                  </small>
+                </div>
+              </div>
+              <div class="message-details">
+                <p>{{ reply.message }}</p>
+              </div>
+            </div>
+          </div>
+        }
+      }
+
+      <div class="message">
+        <p-avatar
+          [label]="getInitials(request.requester)"
+          shape="circle"
+          styleClass="message-avatar"
+        />
+        <div class="message-content">
+          <div class="message-header">
+            <div class="message-author">
+              <strong>{{ request.requester }}</strong>
+              <span class="message-email">{{ request.requesterEmail }}</span>
+            </div>
+            <div class="grid items-end gap-1">
+              <p-tag value="Khách hàng" severity="warn" />
+              <small class="message-timestamp">
+                {{ submission.submittedAt | date: 'd MMM, HH:mm' }}
+              </small>
+            </div>
+          </div>
+
+          <h6 class="message-title">Yêu cầu thay đổi mới: {{ request.title }}</h6>
+
+          <div class="message-details">
+            <p>Kính gửi Nhóm Dự án,</p>
+            <p>
+              Vui lòng xem xét yêu cầu và xác nhận tiêu chí nghiệm thu.
+            </p>
+            <p>{{ request.description }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </p-card>
+</div>

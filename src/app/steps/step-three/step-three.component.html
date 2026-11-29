@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-4 w-full">
+  @for (submission of submissions; track submission.key) {
+    <app-request-detail [submission]="submission"></app-request-detail>
+  }
+
+  <p-card header="Phát triển & kiểm thử">
+    <p class="mb-2">
+      Lập trình viên triển khai yêu cầu trên IDE và đẩy mã lên Git. Jenkins hoặc GitHub Actions tự
+      động biên dịch, quét Coverity/Black Duck và chạy kiểm thử.
+    </p>
+    <p class="mb-2">
+      Lỗi biên dịch, quét mã hoặc kiểm thử sẽ báo Dev/DevSecOps và chặn phát hành. Sau khi khắc
+      phục, nhóm chạy lại quy trình; bản đạt yêu cầu sẽ tạo gói phát hành và báo cáo kiểm thử.
+    </p>
+    <p class="mb-2">
+      Lịch sử lưu mã nguồn, kết quả kiểm tra, phê duyệt và thông tin triển khai để tra cứu.
+    </p>
+  </p-card>
+</div>

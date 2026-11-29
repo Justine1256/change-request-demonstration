@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0 0.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--p-surface-200);
+}
+
+.message p-avatar {
+  flex: 0 0 auto;
+  --p-avatar-background: var(--p-orange-100);
+  color: var(--p-orange-700);
+  font-weight: 600;
+}
+
+.message-reply p-avatar {
+  --p-avatar-background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.message-reply.customer-reply p-avatar {
+  --p-avatar-background: var(--p-orange-100);
+  color: var(--p-orange-700);
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-header,
+.message-author {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.message-author {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0;
+}
+
+.message-header {
+  justify-content: space-between;
+}
+
+.message-email,
+.message-timestamp {
+  color: var(--p-text-muted-color);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.message-title {
+  margin: 1rem 0;
+  font-weight: 600;
+}
+
+.message-details p {
+  margin: 0.75rem 0;
+}
+
+.message-criteria {
+  width: 100%;
+}

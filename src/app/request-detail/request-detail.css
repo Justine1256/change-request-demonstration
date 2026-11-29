@@ -1,0 +1,32 @@
+.request-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+}
+
+.request-summary-item {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.request-summary-item small {
+  color: var(--p-text-muted-color);
+  font-size: 0.75rem;
+}
+
+.request-summary-criteria {
+  display: grid;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+}
+
+.request-summary-criteria small {
+  color: var(--p-text-muted-color);
+  font-size: 0.75rem;
+}
+
+.request-summary-criteria p {
+  margin: 0;
+}
